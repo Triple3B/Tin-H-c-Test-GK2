@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thi Thử Tin Học 10 - GK2 - THPT Tôn Đức Thắng</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f0f2f5; color: #333; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative; }
+        h1 { color: #1a73e8; text-align: center; border-bottom: 2px solid #1a73e8; padding-bottom: 10px; }
+        h2 { color: #d93025; margin-top: 30px; background: #fad2cf; padding: 10px; border-radius: 5px; }
+        .question { margin-bottom: 20px; padding: 15px; background: #fff; border: 1px solid #e0e0e0; border-left: 5px solid #1a73e8; border-radius: 5px; }
+        .code-block { background: #282c34; color: #abb2bf; padding: 10px; border-radius: 5px; font-family: monospace; white-space: pre-wrap; }
+        .btn-submit { background: #1a73e8; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; width: 100%; font-weight: bold; margin-top: 20px; transition: 0.3s; }
+        .btn-submit:hover { background: #1557b0; }
+        .btn-submit:disabled { background: #95a5a6; cursor: not-allowed; }
+        .tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .tf-table th, .tf-table td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        .tf-table td:first-child { text-align: left; }
+        
+        /* Đồng hồ đếm ngược ghim góc trên cùng bên phải */
+        #timer-box { position: fixed; top: 15px; right: 15px; background: #e74c3c; color: white; padding: 10px 20px; font-size: 22px; font-weight: bold; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 9999; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+<div id="timer-box">⏳ Thời gian: <span id="timeDisplay">25:00</span></div>
+
+<div class="container">
+    <h1>ĐỀ KIỂM TRA ĐỊNH KÌ GIỮA HỌC KÌ II – NĂM HỌC 2025-2026</h1>
+    <p style="text-align: center;"><strong>Môn: Tin học 10 | Thời gian làm bài: 25 phút</strong></p>
+
+    <form action="https://formsubmit.co/dhb16285triple3b@gmail.com" method="POST" id="examForm" onsubmit="return calculateScore()">
+        <input type="hidden" name="_subject" value="[Bài Nộp] Kết quả thi Tin 10 GK2">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="Diem_Tong_Ket" id="Diem_Tong_Ket" value="">
+        <input type="hidden" name="Chi_Tiet_Diem" id="Chi_Tiet_Diem" value="">
+
+        <div class="question" style="border-left-color: #34a853;">
+            <label><strong>Họ và Tên Học Sinh:</strong></label><br>
+            <input type="text" name="Ho_Ten" required style="width: 100%; padding: 10px; margin-top: 5px; box-sizing: border-box;">
+        </div>
+
+        <h2>PHẦN I. Câu trắc nghiệm nhiều phương án (4.0 điểm)</h2>
+        <script>
+            const mcqQuestions = [
+                "Trong Python, cú pháp nào sau đây mô tả đúng câu lệnh rẽ nhánh dạng thiếu?|if <điều kiện> then <câu lệnh>|if <điều kiện>: <câu lệnh>|if <điều kiện> <câu lệnh>|if: <điều kiện> <câu lệnh>",
+                "Biểu thức điều kiện trong câu lệnh rẽ nhánh thường nhận kết quả thuộc kiểu dữ liệu nào?|Kiểu số nguyên (int).|Kiểu số thực (float).|Kiểu logic (bool).|Kiểu xâu kí tự (str).",
+                "Cho x = 5. Nếu `if x % 2 == 0:` in 'Chan', `else:` in 'Le'. Kết quả in ra là?|Chan|Le|Báo lỗi chương trình|Không in ra gì cả",
+                "Trong câu lệnh lặp `for i in range(n):`, biến đếm `i` có kiểu dữ liệu là gì?|Kiểu số thực|Kiểu logic|Kiểu số nguyên|Kiểu xâu kí tự",
+                "Từ khóa nào sau đây được sử dụng để viết câu lệnh lặp với số lần chưa biết trước?|for|while|if|def",
+                "Vòng lặp `for i in range(1, 5):` sẽ thoát (kết thúc) sau khi thực hiện xong vòng lặp với i bằng mấy?|1|4|5|Lặp vô hạn",
+                "Lỗi cú pháp nào sau đây học sinh thường hay mắc phải nhất khi viết câu lệnh while?|Quên từ khóa while.|Dùng phép gán = thay cho phép so sánh == trong điều kiện.|Quên thụt lề cho khối lệnh bên trong while.|Cả B và C đều đúng.",
+                "Chương trình con trong Python được định nghĩa bằng từ khóa nào?|function|procedure|def|sub",
+                "Khi cần sử dụng hàm tính căn bậc hai sqrt() trong Python, ta cần khai báo thư viện nào?|import math|import string|import random|import sys",
+                "Hàm math.gcd(x, y) có ý nghĩa gì?|Tính lũy thừa.|Tìm ƯCLN của hai số x và y.|Tìm BCNN của hai số x và y.|Tính giá trị tuyệt đối.",
+                "Trong chương trình con, câu lệnh nào dùng để trả về giá trị cho chương trình gọi nó?|print()|input()|return|break",
+                "Xâu rỗng trong Python được biểu diễn như thế nào?|None|\"\"|0|[]",
+                "Cú pháp để lấy độ dài của xâu kí tự S là:|S.len()|len(S)|length(S)|S.length()",
+                "Cho xâu s = 'Tin hoc'. Giá trị của s[0] là:|T|i|c|n",
+                "Cho hàm `def Tinh(a): return a * 2`. Lời gọi hàm nào sau đây là đúng?|Tinh|Tinh()|Tinh(5)|def Tinh(5)",
+                "Kết quả của đoạn chương trình `s = 'A' + 'B' * 2` là gì?|ABB|AABB|ABAB|AB2"
+            ];
+            mcqQuestions.forEach((q, index) => {
+                let parts = q.split("|");
+                document.write(`
+                    <div class="question">
+                        <p><strong>Câu ${index + 1}:</strong> ${parts[0]}</p>
+                        <label><input type="radio" name="Cau_${index + 1}" value="A" required> A. ${parts[1]}</label><br>
+                        <label><input type="radio" name="Cau_${index + 1}" value="B"> B. ${parts[2]}</label><br>
+                        <label><input type="radio" name="Cau_${index + 1}" value="C"> C. ${parts[3]}</label><br>
+                        <label><input type="radio" name="Cau_${index + 1}" value="D"> D. ${parts[4]}</label>
+                    </div>
+                `);
+            });
+        </script>
+
+        <h2>PHẦN II. Câu trắc nghiệm đúng sai (3.0 điểm)</h2>
+        <div class="question">
+            <p><strong>Câu 1 (Lặp & Rẽ nhánh):</strong> S = 0; for i in range(1, 6): if i % 2 != 0: S = S + i</p>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr><td>a) Vòng lặp for trên sẽ duyệt qua các giá trị i từ 1 đến 6.</td><td><input type="radio" name="TF1_a" value="D" required></td><td><input type="radio" name="TF1_a" value="S"></td></tr>
+                <tr><td>b) Biểu thức `i % 2 != 0` kiểm tra i là số lẻ.</td><td><input type="radio" name="TF1_b" value="D" required></td><td><input type="radio" name="TF1_b" value="S"></td></tr>
+                <tr><td>c) Lệnh `S = S + i` được thực hiện tổng cộng 3 lần.</td><td><input type="radio" name="TF1_c" value="D" required></td><td><input type="radio" name="TF1_c" value="S"></td></tr>
+                <tr><td>d) Sau khi kết thúc, giá trị của biến S là 9.</td><td><input type="radio" name="TF1_d" value="D" required></td><td><input type="radio" name="TF1_d" value="S"></td></tr>
+            </table>
+        </div>
+        <div class="question">
+            <p><strong>Câu 2 (Chương trình con):</strong> def KiemTra(n): if n > 0: return True; return False</p>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr><td>a) Hàm KiemTra có 1 tham số đầu vào là n.</td><td><input type="radio" name="TF2_a" value="D" required></td><td><input type="radio" name="TF2_a" value="S"></td></tr>
+                <tr><td>b) Gọi KiemTra(-5), hàm không trả về giá trị nào do thiếu else.</td><td><input type="radio" name="TF2_b" value="D" required></td><td><input type="radio" name="TF2_b" value="S"></td></tr>
+                <tr><td>c) Lệnh return lập tức kết thúc hàm.</td><td><input type="radio" name="TF2_c" value="D" required></td><td><input type="radio" name="TF2_c" value="S"></td></tr>
+                <tr><td>d) Cần import thư viện math để dùng biểu thức `n > 0`.</td><td><input type="radio" name="TF2_d" value="D" required></td><td><input type="radio" name="TF2_d" value="S"></td></tr>
+            </table>
+        </div>
+        <div class="question">
+            <p><strong>Câu 3 (Xâu kí tự):</strong> s1 = "Tin Hoc 10"; s2 = s1.replace("10", "2025"); k = s1.find("H")</p>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr><td>a) Giá trị của biến s2 là "Tin Hoc 2025".</td><td><input type="radio" name="TF3_a" value="D" required></td><td><input type="radio" name="TF3_a" value="S"></td></tr>
+                <tr><td>b) Lệnh replace làm đổi trực tiếp nội dung gốc của s1.</td><td><input type="radio" name="TF3_b" value="D" required></td><td><input type="radio" name="TF3_b" value="S"></td></tr>
+                <tr><td>c) Hàm find("H") trả về kết quả k = 4.</td><td><input type="radio" name="TF3_c" value="D" required></td><td><input type="radio" name="TF3_c" value="S"></td></tr>
+                <tr><td>d) Cú pháp len(s1) trả về độ dài là 9.</td><td><input type="radio" name="TF3_d" value="D" required></td><td><input type="radio" name="TF3_d" value="S"></td></tr>
+            </table>
+        </div>
+
+        <h2>PHẦN III. Câu trắc nghiệm trả lời ngắn (3.0 điểm)</h2>
+        <div class="question">
+            <p><strong>Câu 1:</strong> Bạn An đếm số lượng các số chia hết cho 3 trong khoảng từ 1 đến 10. Kết quả cuối cùng in ra màn hình là con số nào?</p>
+            <input type="text" name="TL_1" required style="width: 100%; padding: 8px;">
+        </div>
+        <div class="question">
+            <p><strong>Câu 2:</strong> Cho đoạn code: `def Tinh(x): S=0; for i in range(1,x): S+=i; return S; print(Tinh(4))`. Giá trị in ra là gì?</p>
+            <input type="text" name="TL_2" required style="width: 100%; padding: 8px;">
+        </div>
+        <div class="question">
+            <p><strong>Câu 3:</strong> Cho xâu `s = "AABBCC"`. Xác định giá trị của: `str(s.count("B")) + str(len(s))`</p>
+            <input type="text" name="TL_3" required style="width: 100%; padding: 8px;">
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">NỘP BÀI VÀ CHẤM ĐIỂM</button>
+    </form>
+</div>
+
+<script>
+    // 1. CHỨC NĂNG ĐỒNG HỒ ĐẾM NGƯỢC 25 PHÚT
+    let timeInSeconds = 25 * 60; 
+    let timeDisplay = document.getElementById("timeDisplay");
+    let formSubmitted = false;
+
+    let timerInterval = setInterval(function() {
+        if (formSubmitted) {
+            clearInterval(timerInterval);
+            return;
+        }
+
+        timeInSeconds--;
+        let minutes = Math.floor(timeInSeconds / 60);
+        let seconds = timeInSeconds % 60;
+        
+        // Cập nhật giao diện đồng hồ
+        timeDisplay.innerText = (minutes < 10 ? "0" : "") + minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+        
+        // Khi hết giờ (chạm mốc 0)
+        if (timeInSeconds <= 0) {
+            clearInterval(timerInterval);
+            document.getElementById("timer-box").innerHTML = "⌛ ĐÃ HẾT GIỜ!";
+            document.getElementById("timer-box").style.background = "#2c3e50"; // Đổi sang màu xám đen
+            
+            alert("⏰ ĐÃ HẾT 25 PHÚT LÀM BÀI! Hệ thống sẽ khóa bài thi và tự động nộp kết quả hiện tại của em.");
+            
+            // Khóa toàn bộ các lựa chọn và ô chữ để không cho làm tiếp
+            let allInputs = document.querySelectorAll('input');
+            allInputs.forEach(input => input.disabled = true);
+            
+            let btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerText = "HỆ THỐNG ĐÃ KHÓA BÀI THI";
+
+            // Bỏ require để có thể submit những ô chưa điền
+            allInputs.forEach(input => input.removeAttribute('required'));
+
+            // Tự động tính điểm và kích hoạt form submit
+            calculateScore();
+            document.getElementById("examForm").submit();
+        }
+    }, 1000); // Lặp lại mỗi 1000ms = 1 giây
+
+    // 2. CHỨC NĂNG CHẤM ĐIỂM
+    const ansP1 = ["B", "C", "B", "C", "B", "B", "D", "C", "A", "B", "C", "B", "B", "A", "C", "A"];
+    const ansP2 = [
+        ["S", "D", "D", "D"], 
+        ["D", "S", "D", "S"], 
+        ["D", "S", "D", "S"]  
+    ];
+    const ansP3 = ["3", "6", "26"]; 
+
+    function scoreTF(correctCount) {
+        if(correctCount === 1) return 0.1;
+        if(correctCount === 2) return 0.25;
+        if(correctCount === 3) return 0.5;
+        if(correctCount === 4) return 1.0;
+        return 0;
+    }
+
+    function calculateScore() {
+        formSubmitted = true; // Dừng đồng hồ
+        let form = document.forms["examForm"];
+        let p1Score = 0, p2Score = 0, p3Score = 0;
+
+        // Bật lại các thẻ input tạm thời để hệ thống thu thập được dữ liệu form gửi đi (khi hết giờ bị disable)
+        let allInputs = document.querySelectorAll('input');
+        allInputs.forEach(input => input.disabled = false);
+
+        for(let i=1; i<=16; i++) {
+            let selected = form["Cau_" + i].value;
+            if(selected === ansP1[i-1]) p1Score += 0.25;
+        }
+
+        for(let i=1; i<=3; i++) {
+            let correct = 0;
+            if(form["TF" + i + "_a"].value === ansP2[i-1][0]) correct++;
+            if(form["TF" + i + "_b"].value === ansP2[i-1][1]) correct++;
+            if(form["TF" + i + "_c"].value === ansP2[i-1][2]) correct++;
+            if(form["TF" + i + "_d"].value === ansP2[i-1][3]) correct++;
+            p2Score += scoreTF(correct);
+        }
+
+        if(form["TL_1"].value.trim() === ansP3[0]) p3Score += 1.0;
+        if(form["TL_2"].value.trim() === ansP3[1]) p3Score += 1.0;
+        if(form["TL_3"].value.trim() === ansP3[2]) p3Score += 1.0;
+
+        let totalScore = p1Score + p2Score + p3Score;
+        
+        document.getElementById("Diem_Tong_Ket").value = totalScore.toFixed(2) + " / 10.0 Điểm";
+        document.getElementById("Chi_Tiet_Diem").value = `Phần 1: ${p1Score} | Phần 2: ${p2Score} | Phần 3: ${p3Score}`;
+        
+        if(timeInSeconds > 0) {
+            alert("Nộp bài thành công! Kết quả dự kiến đã lưu.");
+        }
+        return true; 
+    }
+</script>
+
+</body>
+</html>
